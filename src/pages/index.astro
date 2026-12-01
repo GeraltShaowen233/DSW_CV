@@ -1,0 +1,140 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE_CONFIG } from '../site.config';
+import { formatDate, withBase } from '../utils/url';
+
+const homeEntry = await getEntry('pages', 'home');
+const HomeContent = homeEntry ? (await render(homeEntry)).Content : null;
+
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const featuredProjects = allProjects.filter((p) => p.data.featured).slice(0, 2);
+const displayProjects = featuredProjects.length > 0 ? featuredProjects : allProjects.slice(0, 2);
+
+const latestArticles = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
+---
+
+<BaseLayout
+  heroTitle={SITE_CONFIG.author}
+  heroSubtitle={SITE_CONFIG.tagline}
+>
+  <div class="container">
+    <div class="layout-with-sidebar">
+      <div>
+        <section class="prose">
+          {HomeContent ? <HomeContent /> : <p>请在 <code>src/content/pages/home.md</code> 中编写你的个人简介。</p>}
+        </section>
+
+        {
+          displayProjects.length > 0 && (
+            <section>
+              <div class="section-header">
+                <h2 class="section-title">精选项目</h2>
+                <a class="section-more" href={withBase('/projects/')}>
+                  查看全部项目 →
+                </a>
+              </div>
+              <div class="project-grid">
+                {displayProjects.map((project) => (
+                  <ProjectCard project={project} />
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        {
+          latestArticles.length > 0 && (
+            <section>
+              <div class="section-header">
+                <h2 class="section-title">最新文章</h2>
+                <a class="section-more" href={withBase('/articles/')}>
+                  查看全部文章 →
+                </a>
+              </div>
+              <div class="article-list">
+                {latestArticles.map((article) => (
+                  <article class="article-item">
+                    <h3 class="article-item-title">
+                      <a href={withBase(`/articles/${article.id}/`)}>{article.data.title}</a>
+                    </h3>
+                    {article.data.subtitle && (
+                      <p class="article-item-subtitle">{article.data.subtitle}</p>
+                    )}
+                    <div class="article-item-meta">
+                      <time datetime={article.data.pubDate.toISOString()}>
+                        {formatDate(article.data.pubDate)}
+                      </time>
+                      {article.data.tags.map((tag) => (
+                        <span class="tag">{tag}</span>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )
+        }
+      </div>
+
+      <aside class="sidebar">
+        <div class="profile-card">
+          {
+            SITE_CONFIG.avatar && (
+              <img
+                src={withBase(SITE_CONFIG.avatar)}
+                alt={SITE_CONFIG.author}
+                class="profile-avatar"
+                width="108"
+                height="108"
+              />
+            )
+          }
+          <h2 class="profile-name">{SITE_CONFIG.author}</h2>
+          {SITE_CONFIG.location && <p class="profile-location">{SITE_CONFIG.location}</p>}
+          <p class="profile-bio">{SITE_CONFIG.sidebarBio}</p>
+
+          <div class="profile-links">
+            {
+              SITE_CONFIG.links.github && (
+                <a
+                  class="chip-link"
+                  href={SITE_CONFIG.links.github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
+                </a>
+              )
+            }
+            {
+              SITE_CONFIG.links.email && (
+                <a class="chip-link" href={SITE_CONFIG.links.email}>
+                  Email
+                </a>
+              )
+            }
+          </div>
+
+          {
+            SITE_CONFIG.resumePdf && (
+              <a
+                class="btn-primary"
+                href={withBase(SITE_CONFIG.resumePdf)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                下载简历 PDF
+              </a>
+            )
+          }
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

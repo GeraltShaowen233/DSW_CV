@@ -1,0 +1,85 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content, headings } = await render(project);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const { title, summary, period, role, tech, github, demo } = project.data;
+---
+
+<BaseLayout
+  title={title}
+  description={summary}
+  heroVariant="article"
+  includeKatex={true}
+>
+  <div slot="hero">
+    {
+      tech.length > 0 && (
+        <div class="hero-tags">
+          {tech.map((t) => (
+            <span class="hero-tag">{t}</span>
+          ))}
+        </div>
+      )
+    }
+    <h1 class="hero-title">{title}</h1>
+    <p class="hero-subtitle">{summary}</p>
+    <div class="hero-meta">
+      {period && <span>时间：{period}</span>}
+      {role && <span>角色：{role}</span>}
+      {
+        github && (
+          <a href={github} target="_blank" rel="noreferrer" style="color: #fff; text-decoration: underline;">
+            GitHub 仓库 ↗
+          </a>
+        )
+      }
+      {
+        demo && (
+          <a href={demo} target="_blank" rel="noreferrer" style="color: #fff; text-decoration: underline;">
+            在线演示 ↗
+          </a>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="container">
+    <div class={tocHeadings.length > 0 ? 'layout-with-sidebar' : 'container--narrow'}>
+      <article class="prose">
+        <Content />
+        <p style="margin-top: 40px;">
+          <a href={withBase('/projects/')}>← 返回项目列表</a>
+        </p>
+      </article>
+
+      {
+        tocHeadings.length > 0 && (
+          <aside class="sidebar">
+            <nav class="toc" aria-label="项目目录">
+              <p class="toc-title">目录</p>
+              <ul>
+                {tocHeadings.map((h) => (
+                  <li class={`depth-${h.depth}`}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </aside>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>

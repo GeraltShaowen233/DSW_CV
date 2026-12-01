@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="项目"
+  heroTitle="项目作品集"
+  heroSubtitle="代表性工程项目、实践探索与完整复盘"
+  heroVariant="compact"
+>
+  <div class="container">
+    {
+      projects.length === 0 ? (
+        <p>暂无项目，请在 <code>src/content/projects/</code> 目录下添加 Markdown 项目文档。</p>
+      ) : (
+        <div class="project-grid">
+          {projects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      )
+    }
+  </div>
+</BaseLayout>

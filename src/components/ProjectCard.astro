@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../utils/url';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, period, role, tech, cover, github, demo } = project.data;
+const detailUrl = withBase(`/projects/${project.id}/`);
+---
+
+<article class="project-card">
+  {
+    cover && (
+      <a href={detailUrl} class="project-cover-wrap" aria-label={`查看项目 ${title}`}>
+        <Image src={cover} alt={title} class="project-cover" width={800} />
+      </a>
+    )
+  }
+  <div class="project-body">
+    {(period || role) && (
+      <div class="project-meta">
+        {[period, role].filter(Boolean).join(' · ')}
+      </div>
+    )}
+    <h3 class="project-title">
+      <a href={detailUrl}>{title}</a>
+    </h3>
+    <p class="project-summary">{summary}</p>
+    {
+      tech.length > 0 && (
+        <div class="tag-list">
+          {tech.map((item) => (
+            <span class="tag">{item}</span>
+          ))}
+        </div>
+      )
+    }
+    <div class="project-actions">
+      <a href={detailUrl}>查看详情 →</a>
+      {
+        github && (
+          <a href={github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+        )
+      }
+      {
+        demo && (
+          <a href={demo} target="_blank" rel="noreferrer">
+            在线演示
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

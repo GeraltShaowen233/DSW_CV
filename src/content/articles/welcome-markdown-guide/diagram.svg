@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320">
+  <rect width="760" height="320" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="44" y="106" width="176" height="108" rx="10" fill="#ffffff" stroke="#0b6bcb" stroke-width="2"/>
+  <text x="132" y="154" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Markdown + 图片</text>
+  <text x="132" y="180" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="13">src/content/articles/</text>
+
+  <line x1="220" y1="160" x2="292" y2="160" stroke="#0b6bcb" stroke-width="2.5"/>
+  <polygon points="292,154 304,160 292,166" fill="#0b6bcb"/>
+
+  <rect x="304" y="106" width="160" height="108" rx="10" fill="#eef5fc" stroke="#0b6bcb" stroke-width="2"/>
+  <text x="384" y="154" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="16" font-weight="700">GitHub Actions</text>
+  <text x="384" y="180" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="13">Astro 自动构建</text>
+
+  <line x1="464" y1="160" x2="536" y2="160" stroke="#0b6bcb" stroke-width="2.5"/>
+  <polygon points="536,154 548,160 536,166" fill="#0b6bcb"/>
+
+  <rect x="548" y="106" width="168" height="108" rx="10" fill="#0b6bcb"/>
+  <text x="632" y="154" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">GitHub Pages</text>
+  <text x="632" y="180" text-anchor="middle" fill="#dbeafe" font-family="system-ui, sans-serif" font-size="13">自动发布上线</text>
+</svg>

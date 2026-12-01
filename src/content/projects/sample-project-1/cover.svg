@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="p1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#p1)"/>
+  <rect x="64" y="64" width="672" height="322" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+  <text x="400" y="215" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="34" font-weight="700">Project Showcase 01</text>
+  <text x="400" y="260" text-anchor="middle" fill="#bfdbfe" font-family="system-ui, sans-serif" font-size="18">替换同目录下的 cover.svg / cover.png 即可更换封面</text>
+</svg>
