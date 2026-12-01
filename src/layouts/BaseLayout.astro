@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import { SITE_CONFIG } from '../site.config';
 import { withBase } from '../utils/url';
 import '../styles/global.css';
@@ -23,6 +24,15 @@ const {
   includeKatex = false,
 } = Astro.props;
 
+const projectCount = (await getCollection('projects')).length;
+const articleCount = (await getCollection('articles', ({ data }) => !data.draft)).length;
+
+const navTabs = [
+  { label: '首页', href: '/', icon: 'home', count: null },
+  { label: '项目', href: '/projects/', icon: 'projects', count: projectCount },
+  { label: '文章', href: '/articles/', icon: 'articles', count: articleCount },
+] as const;
+
 const pageTitle = title ? `${title} | ${SITE_CONFIG.title}` : SITE_CONFIG.title;
 const currentPath = Astro.url.pathname;
 const resolvedHeroBg = heroBg ? withBase(heroBg) : '';
@@ -37,7 +47,7 @@ function isActive(href: string): boolean {
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -55,28 +65,6 @@ function isActive(href: string): boolean {
     }
   </head>
   <body>
-    <header class="site-nav" id="site-nav">
-      <div class="nav-inner">
-        <a class="nav-brand" href={withBase('/')}>{SITE_CONFIG.title}</a>
-        <nav aria-label="主导航">
-          <ul class="nav-links">
-            {
-              SITE_CONFIG.nav.map((item) => (
-                <li>
-                  <a
-                    href={withBase(item.href)}
-                    class={isActive(item.href) ? 'active' : undefined}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-      </div>
-    </header>
-
     <section
       class:list={[
         'hero',
@@ -85,6 +73,9 @@ function isActive(href: string): boolean {
       ]}
       style={resolvedHeroBg ? `background-image: url('${resolvedHeroBg}')` : undefined}
     >
+      <div class="hero-top-bar">
+        <a class="hero-brand" href={withBase('/')}>{SITE_CONFIG.title}</a>
+      </div>
       <div class="hero-content">
         <slot name="hero">
           <h1 class="hero-title">{heroTitle}</h1>
@@ -92,6 +83,46 @@ function isActive(href: string): boolean {
         </slot>
       </div>
     </section>
+
+    <header class="tab-nav-bar">
+      <nav class="tab-nav-inner" aria-label="主导航">
+        {
+          navTabs.map((tab) => {
+            const active = isActive(tab.href);
+            return (
+              <a
+                href={withBase(tab.href)}
+                class:list={['tab-item', active && 'active']}
+                aria-current={active ? 'page' : undefined}
+              >
+                {tab.icon === 'home' && (
+                  <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M3 9.5L10 3.5L17 9.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M5.5 8.5V16.5H14.5V8.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                )}
+                {tab.icon === 'projects' && (
+                  <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <rect x="3" y="3.5" width="6" height="6" rx="1.2" />
+                    <rect x="11" y="3.5" width="6" height="6" rx="1.2" />
+                    <rect x="3" y="11.5" width="6" height="5.5" rx="1.2" />
+                    <rect x="11" y="11.5" width="6" height="5.5" rx="1.2" />
+                  </svg>
+                )}
+                {tab.icon === 'articles' && (
+                  <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M5 3.5H12.5L15.5 6.5V16.5H5V3.5Z" stroke-linejoin="round" />
+                    <path d="M7.5 10H13M7.5 13H11.5" stroke-linecap="round" />
+                  </svg>
+                )}
+                <span class="tab-label">{tab.label}</span>
+                {tab.count !== null && <span class="tab-badge">{tab.count}</span>}
+              </a>
+            );
+          })
+        }
+      </nav>
+    </header>
 
     <main>
       <slot />
@@ -104,15 +135,5 @@ function isActive(href: string): boolean {
         Hosted on GitHub Pages
       </p>
     </footer>
-
-    <script>
-      const nav = document.getElementById('site-nav');
-      const onScroll = () => {
-        if (!nav) return;
-        nav.classList.toggle('scrolled', window.scrollY > 40);
-      };
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-    </script>
   </body>
 </html>
