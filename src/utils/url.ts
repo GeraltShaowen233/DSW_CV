@@ -18,3 +18,19 @@ export function formatDate(date: Date): string {
     day: '2-digit',
   });
 }
+
+/**
+ * 文章排序：优先按 priority 从高到低；优先级相同时按发布日期从新到旧。
+ */
+export function sortArticles<T extends { data: { priority: number; pubDate?: Date } }>(
+  articles: T[]
+): T[] {
+  return [...articles].sort((a, b) => {
+    if (b.data.priority !== a.data.priority) {
+      return b.data.priority - a.data.priority;
+    }
+    const timeA = a.data.pubDate ? a.data.pubDate.valueOf() : 0;
+    const timeB = b.data.pubDate ? b.data.pubDate.valueOf() : 0;
+    return timeB - timeA;
+  });
+}

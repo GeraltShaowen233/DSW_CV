@@ -1,10 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDate, withBase } from '../../utils/url';
+import { formatDate, sortArticles, withBase } from '../../utils/url';
 
-const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+const articles = sortArticles(
+  await getCollection('articles', ({ data }) => !data.draft)
 );
 
 const allTags = Array.from(
@@ -54,9 +54,11 @@ const allTags = Array.from(
                 <p class="article-item-subtitle">{article.data.subtitle}</p>
               )}
               <div class="article-item-meta">
-                <time datetime={article.data.pubDate.toISOString()}>
-                  {formatDate(article.data.pubDate)}
-                </time>
+                {article.data.pubDate && (
+                  <time datetime={article.data.pubDate.toISOString()}>
+                    {formatDate(article.data.pubDate)}
+                  </time>
+                )}
                 {article.data.tags.map((tag) => (
                   <span class="tag">{tag}</span>
                 ))}

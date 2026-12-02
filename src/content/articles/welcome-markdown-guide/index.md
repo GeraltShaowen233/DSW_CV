@@ -2,6 +2,7 @@
 title: 如何使用 Markdown 写作并插入本地图片
 subtitle: 一篇示例文章：演示本地图片引用、代码高亮、数学公式与目录生成
 pubDate: 2026-12-01
+priority: 0
 tags:
   - 写作指南
   - Astro

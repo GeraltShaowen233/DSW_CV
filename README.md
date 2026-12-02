@@ -42,7 +42,7 @@ npm run build
 1. **修改个人信息**：编辑 `src/site.config.ts`（名称、标语、GitHub/邮箱、头像、简历 PDF 路径）。
 2. **编辑首页个人简介**：直接修改 `src/content/pages/home.md`。
 3. **新增项目**：在 `src/content/projects/` 下新建文件夹（如 `my-project/`），放入 `index.md` 和封面图 `cover.png`，在 frontmatter 中填写标题、简介、技术栈和链接。
-4. **发布 Markdown 文章**：在 `src/content/articles/` 下新建文件夹（如 `my-post/`），把 `index.md` 和插图放在一起，正文中直接用 `![描述](./pic.png)` 引用。
+4. **发布 Markdown 文章**：在 `src/content/articles/` 下新建文件夹（如 `my-post/`），把 `index.md` 和插图放在一起，正文中直接用 `![描述](./pic.png)` 引用。可在文章顶部 frontmatter 中设置 `priority: 10`（数字越大排越前，不填默认为 `0`，相同优先级按发布日期从新到旧排序）。
 
 ## 部署到 GitHub Pages
 
